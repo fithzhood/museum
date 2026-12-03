@@ -183,6 +183,13 @@ const APP = [
     tipo: 'strumento', tag: ['lavagna', 'disegno', 'pennino', 'appunti', 'tablet', 'lezione']
   },
   {
+    id: 'interlinea', nome: 'Interlinea', sotto: 'Sottotitoli tradotti dal vivo, per la LIM',
+    testo: 'Ascolta chi parla, scrive quello che dice e mette accanto la traduzione, frase per frase; la frase in corso sta in basso, in grande. Whisper gira dentro il browser, sulla scheda grafica del PC: la prima volta si scarica, poi resta. La traduzione la fa Google.',
+    url: 'https://fithzhood.github.io/interlinea/interlinea.html',
+    repo: 'https://github.com/fithzhood/interlinea',
+    tipo: 'strumento', tag: ['trascrizione', 'traduzione', 'sottotitoli', 'whisper', 'lim', 'lezione']
+  },
+  {
     id: 'leggio', nome: 'Leggio', sotto: 'Si fa leggere i testi ad alta voce',
     testo: 'Accetta testo incollato, epub e pdf e li legge con la voce del telefono, tenendo il segno. Comodo per ascoltare un capitolo mentre si fa altro.',
     url: 'https://fithzhood.github.io/leggio/leggio.html',
