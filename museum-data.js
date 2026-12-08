@@ -302,6 +302,13 @@ const APP = [
     tipo: 'svago', tag: ['magic', 'commander', 'mazzi', 'sorteggio', 'carte']
   },
   {
+    id: 'sacchetto', nome: 'Sacchetto', sotto: '2048 a piani, con le tessere pescate da un sacchetto',
+    testo: 'Le tessere nuove escono dal tuo sacchetto, che fra un piano e l\'altro cresce con tessere, sigilli, mosse speciali e amuleti. Trenta piani a punti in 50 mosse, e ogni tre un boss che cambia le regole.',
+    url: 'https://fithzhood.github.io/sacchetto/sacchetto.html',
+    repo: 'https://github.com/fithzhood/sacchetto',
+    tipo: 'gioco', tag: ['2048', 'roguelite', 'sacchetto', 'boss']
+  },
+  {
     id: 'scacchiera', nome: 'Scacchiera ∞', sotto: 'Limiti e valori di una funzione, segnati su una scacchiera',
     testo: 'Una scacchiera 9×9 con le coordinate da −∞ a +∞. Per ogni condizione, come f(2) = −1 o un limite che vale +∞, si piazza il segno giusto: pallino pieno, pallino vuoto o tratteggio. A esercizio risolto compaiono gli asintoti e si disegna il grafico di una funzione che rispetta tutte le condizioni. Otto livelli, ognuno con la sua spiegazione all’inizio; negli ultimi la scacchiera sparisce e restano gli assi.',
     url: 'https://fithzhood.github.io/scacchiera-limiti/scacchiera-limiti.html',
