@@ -295,6 +295,13 @@ const APP = [
     tipo: 'scuola', tag: ['fisica', 'liceo', 'video', 'laboratori', 'flashcard', 'quiz', 'esercizi', 'ripasso']
   },
   {
+    id: 'quantum-mandate', nome: 'Quantum Mandate', sotto: 'Un\'intelligenza artificiale governa il mondo per 25 anni',
+    testo: 'Venti regioni su una mappa a caselle ed eventi che arrivano in tempo reale. Si può consigliare, ordinare o agire da soli; chi rifiuta un ordine va punito o lasciato correre, e se l\'odio sale troppo l\'umanità stacca la spina. In italiano e in inglese.',
+    url: 'https://fithzhood.github.io/quantum-mandate/quantum-mandate.html',
+    repo: 'https://github.com/fithzhood/quantum-mandate',
+    tipo: 'gioco', tag: ['strategia', 'tempo reale', 'mappa', 'intelligenza artificiale', 'inglese']
+  },
+  {
     id: 'randomcommander', nome: 'Random Commander', sotto: 'Quale mazzo tocca stasera',
     testo: 'I mazzi girano in tondo fra «da giocare», «in corso» e «giocati», e si spostano toccandoli; il sorteggio ne pesca uno. Ogni mazzo porta le sue bande di colore, nell\'ordine in cui sono state scelte.',
     url: 'https://fithzhood.github.io/randomcommander/randomcommander.html',
