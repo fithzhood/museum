@@ -389,4 +389,4 @@ disegnaSala();
 })();
 
 // gancio per le prove
-window.__museum = { APP, stato, disegnaSala, apriScheda, chiudiScheda };
+window.__museum = { APP, stato, disegnaSala, apriScheda, chiudiScheda, avvisa };
