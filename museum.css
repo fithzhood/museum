@@ -109,9 +109,15 @@ input { -webkit-user-select: text; user-select: text; }
 /******************************************************************
  * 2. RICERCA E FILTRI
  ******************************************************************/
-.cerca-riga { padding: 0 16px; }
+.cerca-riga {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+}
 
 .cerca {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -143,6 +149,31 @@ input { -webkit-user-select: text; user-select: text; }
 .cerca input::placeholder { color: var(--smorto); }
 /* la crocetta di serie dei campi "search" sta stretta al tocco: la nostra e' piu' grande */
 .cerca input::-webkit-search-cancel-button { display: none; }
+
+/* la casella dei nomi sotto le icone */
+.nomi {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 42px;
+  padding: 0 13px 0 11px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--pannello);
+  color: var(--smorto);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.nomi input {
+  width: 17px; height: 17px;
+  margin: 0;
+  accent-color: var(--accento);
+  cursor: pointer;
+}
+.nomi:has(input:checked) { color: var(--testo); border-color: var(--accento); }
+.nomi:focus-within { border-color: var(--accento); }
 
 .pulisci {
   flex: none;
@@ -198,22 +229,51 @@ input { -webkit-user-select: text; user-select: text; }
   gap: 12px;
 }
 
+/* la tessera e' un pulsante trasparente: dentro c'e' il riquadro dell'icona
+   e, se la casella "Nomi" e' spuntata, il nome sotto */
 .tessera {
-  position: relative;
-  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
   padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.riquadro {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
   border: 1px solid var(--linea);
   border-radius: var(--raggio);
   background: var(--fondo-2);
   overflow: hidden;
-  cursor: pointer;
   transition: transform 0.12s ease, border-color 0.15s ease;
 }
 
-.tessera:active { transform: scale(0.96); }
-.tessera:hover  { border-color: var(--linea-viva); }
+.tessera:active .riquadro { transform: scale(0.96); }
+.tessera:hover .riquadro  { border-color: var(--linea-viva); }
+.tessera:focus-visible { outline: none; }
+.tessera:focus-visible .riquadro { border-color: var(--accento); }
 
-.tessera img {
+.nome {
+  display: none;
+  font-size: 12px;
+  line-height: 1.25;
+  color: rgba(238, 240, 246, 0.8);
+  text-align: center;
+  overflow: hidden;
+  /* al massimo due righe: i nomi lunghi finiscono coi puntini */
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+body.con-nomi .nome { display: -webkit-box; }
+body.con-nomi .griglia { row-gap: 16px; }
+
+.riquadro img {
   width: 100%; height: 100%;
   object-fit: cover;
   display: block;
@@ -456,5 +516,5 @@ input { -webkit-user-select: text; user-select: text; }
 
 @media (prefers-reduced-motion: reduce) {
   .scheda, .avviso { animation: none; }
-  .tessera:active { transform: none; }
+  .tessera:active .riquadro { transform: none; }
 }

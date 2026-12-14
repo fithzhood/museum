@@ -10,7 +10,7 @@
 
 const el = {};
 [
-  'griglia', 'sala', 'vuoto', 'conta', 'cerca', 'pulisci', 'filtri', 'versione', 'ordina',
+  'griglia', 'sala', 'vuoto', 'conta', 'cerca', 'pulisci', 'filtri', 'versione', 'ordina', 'nomi',
   'scheda', 'indietro', 's-icona', 's-nome', 's-sotto', 's-etichette', 's-testo',
   's-url', 's-apri', 's-copia', 's-tag', 's-repo', 'avviso'
 ].forEach(id => { el[id.replace(/-/g, '_')] = document.getElementById(id); });
@@ -36,6 +36,13 @@ function ordineSalvato() {
 }
 
 const stato = { tipo: 'tutte', testo: '', tag: null, ordine: ordineSalvato() };
+
+/* Anche i nomi sotto le icone sono una preferenza che si ricorda. */
+const CHIAVE_NOMI = 'museum-nomi';
+function mostraNomi(si) {
+  document.body.classList.toggle('con-nomi', si);
+  el.nomi.checked = si;
+}
 
 /******************************************************************
  * SEZIONE 1: FILTRI E RICERCA
@@ -141,11 +148,18 @@ function tessera(app) {
   b.type = 'button';
   b.title = app.nome;
   b.setAttribute('aria-label', app.nome);
+  const riquadro = document.createElement('span');
+  riquadro.className = 'riquadro';
   const img = document.createElement('img');
   img.src = 'icone/' + app.id + '.png';
   img.alt = '';
   img.loading = 'lazy';
-  b.appendChild(img);
+  riquadro.appendChild(img);
+  const nome = document.createElement('span');
+  nome.className = 'nome';
+  nome.textContent = app.nome;
+  nome.setAttribute('aria-hidden', 'true');
+  b.append(riquadro, nome);
   b.addEventListener('click', () => apriScheda(app.id, true));
   el.griglia.appendChild(b);
 }
@@ -192,7 +206,7 @@ function apriScheda(id, spingi) {
 
   el.scheda.hidden = false;
   el.scheda.scrollTop = 0;
-  if (spingi) history.pushState({ app: id }, '', '#app=' + id);
+  if (spingi) spingiStoria(id);
 }
 
 function etichetta(testo, tipo) {
@@ -212,6 +226,21 @@ function meseAnno(data) {
 
 function chiudiScheda() {
   el.scheda.hidden = true;
+}
+
+/* Ogni scheda aperta lascia un segno nella cronologia, cosi' il tasto indietro
+   la chiude. Dove la cronologia non si puo' toccare (la pagina dentro una
+   cornice chiusa, come nell'app desktop di Claude) la scheda si chiude da se'. */
+let inCronologia = false;
+function spingiStoria(id) {
+  try {
+    history.pushState({ app: id }, '', '#app=' + id);
+    inCronologia = true;
+  } catch (err) { inCronologia = false; }
+}
+function indietroScheda() {
+  if (inCronologia) history.back();
+  else chiudiScheda();
 }
 
 /******************************************************************
@@ -274,7 +303,12 @@ el.ordina.addEventListener('change', () => {
   el.sala.scrollTop = 0;
 });
 
-el.indietro.addEventListener('click', () => history.back());
+el.nomi.addEventListener('change', () => {
+  mostraNomi(el.nomi.checked);
+  try { localStorage.setItem(CHIAVE_NOMI, el.nomi.checked ? '1' : '0'); } catch (err) { /* niente memoria: pazienza */ }
+});
+
+el.indietro.addEventListener('click', indietroScheda);
 
 el.s_copia.addEventListener('click', async () => {
   const fatto = await copia(el.s_url.textContent);
@@ -291,12 +325,13 @@ el.s_copia.addEventListener('click', async () => {
 // il tasto indietro del telefono (e quello del browser) chiude la scheda
 window.addEventListener('popstate', event => {
   const id = event.state && event.state.app;
+  inCronologia = !!id;
   if (id) apriScheda(id, false);
   else chiudiScheda();
 });
 
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !el.scheda.hidden) history.back();
+  if (event.key === 'Escape' && !el.scheda.hidden) indietroScheda();
 });
 
 /******************************************************************
@@ -316,7 +351,7 @@ if (dentroApp()) {
   const nativa = window.Capacitor.Plugins && window.Capacitor.Plugins.App;
   if (nativa && nativa.addListener) {
     nativa.addListener('backButton', () => {
-      if (!el.scheda.hidden) { history.back(); return; }
+      if (!el.scheda.hidden) { indietroScheda(); return; }
       if (stato.testo || stato.tag || stato.tipo !== 'tutte') {
         stato.testo = ''; stato.tag = null; stato.tipo = 'tutte';
         el.cerca.value = '';
@@ -341,6 +376,7 @@ if (dentroApp()) {
 
 costruisciFiltri();
 el.ordina.value = stato.ordine;
+try { mostraNomi(localStorage.getItem(CHIAVE_NOMI) === '1'); } catch (err) { mostraNomi(false); }
 disegnaSala();
 
 /* Aperti con un link diretto a una scheda (#app=<id>): sotto ci si mette
@@ -348,7 +384,7 @@ disegnaSala();
 (function daIndirizzo() {
   const m = /#app=(.+)$/.exec(location.hash);
   if (!m) return;
-  history.replaceState(null, '', location.pathname + location.search);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (err) { /* cornice chiusa */ }
   apriScheda(decodeURIComponent(m[1]), true);
 })();
 
