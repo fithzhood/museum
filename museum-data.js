@@ -413,5 +413,96 @@ const APP = [
     url: 'https://fithzhood.github.io/weekscramble/weekscramble.html',
     repo: 'https://github.com/fithzhood/weekscramble',
     tipo: 'svago', tag: ['settimana', 'sorteggio', 'abitudini', 'pesi'], nato: '2026-09-12'
+  },
+  {
+    id: 'altrove', nome: 'Altrove', sotto: 'Un simulatore di luoghi, da girare in prima persona',
+    testo: 'Si sceglie un posto fra più di cinquanta e ci si cammina dentro: luoghi veri (fiordi, savana, barriera corallina), luoghi del passato (Carbonifero, Giza, Antica Roma, l\'era glaciale) e luoghi immaginari, da Namecc al Monte Fato. Cielo, meteo e ora del giorno si cambiano a piacere, e ogni seme dà un mondo diverso. Per PC, anche col joystick.',
+    url: 'https://fithzhood.github.io/altrove/altrove.html',
+    repo: 'https://github.com/fithzhood/altrove',
+    tipo: 'svago', tag: ['3d', 'esplorazione', 'prima persona', 'paesaggi', 'pc'], nato: '2026-09-01'
+  },
+  {
+    id: 'arcipelago-editor', nome: 'Arcipelago Editor', sotto: 'I livelli di un gioco a puzzle, disegnati dal telefono',
+    testo: 'L\'editor dei livelli di Arcipelago, un gioco di esplorazione a puzzle ancora in lavorazione. Sul telefono si piazzano isole e pezzi, si prova il livello sul posto e lo si manda al PC attraverso un collegamento cifrato.',
+    url: 'https://fithzhood.github.io/arcipelago-editor/arcipelago-editor.html',
+    repo: 'https://github.com/fithzhood/arcipelago-editor',
+    tipo: 'strumento', tag: ['editor', 'livelli', 'puzzle'], nato: '2026-11-20'
+  },
+  {
+    id: 'glifi', nome: 'Glifi', sotto: 'Magie disegnate nell’aria davanti alla webcam',
+    testo: 'Una penna col cappuccio rosso fa da bacchetta. Il glifo tracciato nell\'aria sceglie l\'elemento (fuoco, gelo, fulmine, vento, arcano), il gesto che segue gli dà la forma. Lo schermo fa da vetro fra te e la magia: si brucia, si ghiaccia, si appanna, si crepa. Per PC; le immagini della webcam non escono dal computer.',
+    url: 'https://fithzhood.github.io/glifi/glifi.html',
+    repo: 'https://github.com/fithzhood/glifi',
+    tipo: 'gioco', tag: ['webcam', 'magie', 'gesti', 'pc'], nato: '2026-11-30'
+  },
+  {
+    id: 'lente', nome: 'Lente', sotto: 'Inquadri una carta di Magic e sai cosa fa e quanto vale',
+    testo: 'Nell\'app Android si mette il nome della carta nel mirino e la fotocamera lo legge; dal browser la si cerca per nome. Escono il testo, le edizioni e i prezzi in euro, normali e foil. La sezione Scambio tiene due liste, le carte che dai e quelle che ricevi, e fa il conto della differenza. I dati vengono da Scryfall.',
+    url: 'https://fithzhood.github.io/lente/lente.html',
+    repo: 'https://github.com/fithzhood/lente',
+    tipo: 'strumento', tag: ['magic', 'carte', 'prezzi', 'fotocamera', 'scambi'], nato: '2026-11-28'
+  },
+  {
+    id: 'lifetank', nome: 'LifeTank', sotto: 'Il contavita per Commander',
+    testo: 'Da due a quattro giocatori attorno a un telefono, ognuno col suo colore. Oltre ai punti vita conta veleno, energia, esperienza e tassa del comandante; estrae chi comincia, cronometra la partita e tiene il registro di ogni colpo, anche della partita prima.',
+    url: 'https://fithzhood.github.io/lifetank/lifetank.html',
+    repo: 'https://github.com/fithzhood/lifetank',
+    tipo: 'strumento', tag: ['magic', 'commander', 'punti vita', 'giochi da tavolo'], nato: '2026-12-08'
+  },
+  {
+    id: 'oracle-of-seasons', nome: 'Oracle of Seasons', sotto: 'Scacchi esagonali con le stagioni',
+    testo: 'Una plancia di 61 caselle esagonali e quattro stagioni che girano a ogni mossa: con la stagione cambia il terreno, e col terreno quello che i pezzi possono fare. Si gioca in due sullo stesso schermo o contro il computer, con cinque livelli di avversario.',
+    url: 'https://fithzhood.github.io/oracle-of-seasons/oracle.html',
+    repo: 'https://github.com/fithzhood/oracle-of-seasons',
+    tipo: 'gioco', tag: ['strategia', 'scacchi', 'esagoni', 'contro il computer'], nato: '2026-09-05'
+  },
+  {
+    id: 'postit', nome: 'Post-it', sotto: 'I post-it del PC, anche sul telefono',
+    testo: 'Lo stesso blocchetto del desktop, con gli stessi colori e temi: un post-it scritto sul telefono compare sul PC, e viceversa. Si entra con l\'account usato sul PC.',
+    url: 'https://fithzhood.github.io/postit/postit.html',
+    repo: 'https://github.com/fithzhood/postit',
+    tipo: 'strumento', tag: ['appunti', 'post-it', 'sincronizzazione'], nato: '2026-11-10'
+  },
+  {
+    id: 'programmi', nome: 'Programmi di matematica e fisica', sotto: 'I programmi di quattro scuole paritarie, classe per classe',
+    testo: 'Giovanni Paolo II di Ostia, Nasta di Corbara e i due Pertini, di Nocera Inferiore e di Montoro: 201 programmi divisi per scuola, indirizzo, classe e materia, con i moduli a blocchi e una ricerca su tutti.',
+    url: 'https://fithzhood.github.io/programmi-pertini-nasta/',
+    repo: 'https://github.com/fithzhood/programmi-pertini-nasta',
+    tipo: 'scuola', tag: ['programmi', 'matematica', 'fisica', 'scuole'], nato: '2026-10-01'
+  },
+  {
+    id: 'ripasso-limiti', nome: 'Ripasso limiti', sotto: 'Crocette su limiti, continuità, dominio e segno',
+    testo: 'Trentasei domande di teoria in tre gruppi, da fare un gruppo alla volta o mescolate, con la correzione appena si risponde. Ha l\'aspetto della verifica su carta: quadretti, crocette e formule come sul foglio stampato.',
+    url: 'https://fithzhood.github.io/ripasso-limiti/ripasso-limiti.html',
+    repo: 'https://github.com/fithzhood/ripasso-limiti',
+    tipo: 'scuola', tag: ['matematica', 'limiti', 'continuità', 'quiz', 'ripasso'], nato: '2026-11-30'
+  },
+  {
+    id: 'segnalibro', nome: 'Segnalibro', sotto: 'A che episodio sei, e cosa è uscito da vedere',
+    testo: 'Si aggiunge una serie o un anime cercandolo per titolo, e Segnalibro sa quanti episodi sono usciti. Sotto ogni copertina c\'è una tacca per episodio: grigie le viste, arancioni le uscite da vedere, appena accennate quelle che devono ancora uscire. Pensato per il tablet.',
+    url: 'https://fithzhood.github.io/segnalibro/segnalibro.html',
+    repo: 'https://github.com/fithzhood/segnalibro',
+    tipo: 'strumento', tag: ['serie', 'anime', 'episodi', 'tablet'], nato: '2026-11-10'
+  },
+  {
+    id: 'stili', nome: 'Stili', sotto: 'Trenta stili grafici da videogioco, una scena per ognuno',
+    testo: 'Un atlante di demo interattive, quindici in 3D e quindici in 2D: cel shading, voxel, low poly, Game Boy, PS1, acquerello giapponese, vetrata, Van Gogh e altri. Ogni scena si esplora, e dice a quale gioco si rifà lo stile e che cosa è disegnato dal codice e che cosa viene da asset già pronti. Per PC.',
+    url: 'https://fithzhood.github.io/stili/stili.html',
+    repo: 'https://github.com/fithzhood/stili',
+    tipo: 'svago', tag: ['grafica', '3d', '2d', 'stili', 'pc'], nato: '2026-09-26'
+  },
+  {
+    id: 'stilla', nome: 'Stilla', sotto: 'Definizioni da ricomporre lanciando una goccia',
+    testo: 'Si tira indietro la goccia e la si lascia andare: la regge solo la nuvola con il pezzo giusto della definizione. Più di cinquecento definizioni in dodici materie, dalla matematica alla patente agli anime, e se ne possono caricare di proprie da un file JSON.',
+    url: 'https://fithzhood.github.io/stilla/stilla.html',
+    repo: 'https://github.com/fithzhood/stilla',
+    tipo: 'scuola', tag: ['definizioni', 'ripasso', 'fionda', 'quiz'], nato: '2026-11-02'
+  },
+  {
+    id: 'studio-di-funzione', nome: 'Studio di funzione', sotto: 'La teoria, un argomento alla volta, da leggere o ascoltare',
+    testo: 'Che cos\'è una funzione, le polinomiali, il segno, le razionali fratte, crescenza e decrescenza: ogni argomento con disegni, tabelle e le parole da saper spiegare. Il tasto Ascolta legge ad alta voce; carattere ad alta leggibilità e tema chiaro o scuro.',
+    url: 'https://fithzhood.github.io/studio-di-funzione/studio-di-funzione.html',
+    repo: 'https://github.com/fithzhood/studio-di-funzione',
+    tipo: 'scuola', tag: ['matematica', 'funzioni', 'teoria', 'dsa', 'ripasso'], nato: '2026-11-13'
   }
 ];
