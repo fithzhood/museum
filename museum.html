@@ -8,7 +8,7 @@
 <meta id="themeColor" name="theme-color" content="#0c0d11">
 <title>Museum</title>
 <link rel="icon" href="icone/museum.png">
-<link rel="stylesheet" href="museum.css?v=4">
+<link rel="stylesheet" href="museum.css?v=5">
 </head>
 <body>
 
@@ -16,6 +16,15 @@
 <header class="testata">
   <h1 class="titolo">Museum</h1>
   <p class="conta" id="conta"></p>
+  <label class="ordina" title="Ordine delle app">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M7 20l-3-3M7 20l3-3M17 20V4M17 4l-3 3M17 4l3 3"/></svg>
+    <select id="ordina" aria-label="Ordine delle app">
+      <option value="az">A–Z</option>
+      <option value="recenti">Più recenti</option>
+      <option value="vecchie">Più vecchie</option>
+      <option value="tipo">Per tipo</option>
+    </select>
+  </label>
 </header>
 
 <div class="cerca-riga">
@@ -68,7 +77,7 @@
 
 <div id="avviso" class="avviso" role="status" aria-live="polite" hidden></div>
 
-<script src="museum-data.js?v=12"></script>
-<script src="museum.js?v=4"></script>
+<script src="museum-data.js?v=13"></script>
+<script src="museum.js?v=5"></script>
 </body>
 </html>

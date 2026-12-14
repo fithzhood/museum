@@ -70,6 +70,42 @@ input { -webkit-user-select: text; user-select: text; }
   font-variant-numeric: tabular-nums;
 }
 
+/* --- l'ordine: un menu nativo, che sul telefono apre la scelta di sistema --- */
+.ordina {
+  position: relative;
+  margin-left: auto;
+  align-self: center;
+  display: flex;
+  align-items: center;
+}
+
+.ordina svg {
+  position: absolute;
+  left: 10px;
+  width: 15px; height: 15px;
+  fill: none; stroke: var(--smorto); stroke-width: 2;
+  stroke-linecap: round; stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.ordina select {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 34px;
+  padding: 0 12px 0 31px;
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  background: var(--pannello);
+  color: var(--testo);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+}
+.ordina select:focus-visible { border-color: var(--accento); }
+.ordina option { background: var(--pannello); color: var(--testo); }
+
 /******************************************************************
  * 2. RICERCA E FILTRI
  ******************************************************************/
@@ -183,6 +219,22 @@ input { -webkit-user-select: text; user-select: text; }
   display: block;
 }
 
+/* titolo di gruppo nell'ordine "per tipo": occupa tutta la riga della griglia */
+.gruppo {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--smorto);
+}
+.gruppo:first-child { margin-top: 0; }
+.gruppo span { font-weight: 600; opacity: 0.7; font-variant-numeric: tabular-nums; }
+
 .vuoto, .firma {
   padding: 26px 4px;
   text-align: center;
@@ -276,6 +328,14 @@ input { -webkit-user-select: text; user-select: text; }
   text-transform: uppercase;
   background: var(--accento-cupo);
   color: #bcd0ff;
+}
+.etichetta.data {
+  background: transparent;
+  border: 1px solid var(--linea);
+  color: var(--smorto);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 600;
 }
 
 .s-testo {

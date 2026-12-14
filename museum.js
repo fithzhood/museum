@@ -10,7 +10,7 @@
 
 const el = {};
 [
-  'griglia', 'sala', 'vuoto', 'conta', 'cerca', 'pulisci', 'filtri', 'versione',
+  'griglia', 'sala', 'vuoto', 'conta', 'cerca', 'pulisci', 'filtri', 'versione', 'ordina',
   'scheda', 'indietro', 's-icona', 's-nome', 's-sotto', 's-etichette', 's-testo',
   's-url', 's-apri', 's-copia', 's-tag', 's-repo', 'avviso'
 ].forEach(id => { el[id.replace(/-/g, '_')] = document.getElementById(id); });
@@ -23,7 +23,19 @@ const TIPI = [
   { id: 'svago',     nome: 'Svago' }
 ];
 
-const stato = { tipo: 'tutte', testo: '', tag: null };
+const ORDINI = ['az', 'recenti', 'vecchie', 'tipo'];
+const CHIAVE_ORDINE = 'museum-ordine';
+
+/* L'ordine e' una preferenza, non un filtro: si ricorda fra una visita e
+   l'altra e il tasto indietro non lo azzera. */
+function ordineSalvato() {
+  try {
+    const o = localStorage.getItem(CHIAVE_ORDINE);
+    return ORDINI.includes(o) ? o : 'az';
+  } catch (err) { return 'az'; }
+}
+
+const stato = { tipo: 'tutte', testo: '', tag: null, ordine: ordineSalvato() };
 
 /******************************************************************
  * SEZIONE 1: FILTRI E RICERCA
@@ -66,25 +78,54 @@ function disegnaFiltri() {
 }
 
 /******************************************************************
- * SEZIONE 2: LA SALA
+ * SEZIONE 2: L'ORDINE
+ ******************************************************************/
+const perNome = (a, b) => a.nome.localeCompare(b.nome, 'it', { sensitivity: 'base' });
+
+/** Restituisce le app in gruppi: [{ titolo, app: [...] }]. Senza gruppi
+ *  (tutti gli ordini tranne "per tipo") c'e' un gruppo solo, senza titolo. */
+function ordina(viste) {
+  const lista = viste.slice();
+  switch (stato.ordine) {
+    case 'recenti':
+      lista.sort((a, b) => b.nato.localeCompare(a.nato) || perNome(a, b));
+      return [{ titolo: '', app: lista }];
+    case 'vecchie':
+      lista.sort((a, b) => a.nato.localeCompare(b.nato) || perNome(a, b));
+      return [{ titolo: '', app: lista }];
+    case 'tipo': {
+      lista.sort(perNome);
+      const gruppi = TIPI.filter(t => t.id !== 'tutte')
+        .map(t => ({ titolo: t.nome, app: lista.filter(a => a.tipo === t.id) }))
+        .filter(g => g.app.length);
+      // con un gruppo solo il titolo ripeterebbe il filtro appena scelto
+      if (gruppi.length === 1) gruppi[0].titolo = '';
+      return gruppi;
+    }
+    default:
+      lista.sort(perNome);
+      return [{ titolo: '', app: lista }];
+  }
+}
+
+/******************************************************************
+ * SEZIONE 3: LA SALA
  ******************************************************************/
 function disegnaSala() {
   const viste = APP.filter(combacia);
   el.griglia.innerHTML = '';
 
-  viste.forEach(app => {
-    const b = document.createElement('button');
-    b.className = 'tessera';
-    b.type = 'button';
-    b.title = app.nome;
-    b.setAttribute('aria-label', app.nome);
-    const img = document.createElement('img');
-    img.src = 'icone/' + app.id + '.png';
-    img.alt = '';
-    img.loading = 'lazy';
-    b.appendChild(img);
-    b.addEventListener('click', () => apriScheda(app.id, true));
-    el.griglia.appendChild(b);
+  ordina(viste).forEach(gruppo => {
+    if (gruppo.titolo) {
+      const h = document.createElement('h2');
+      h.className = 'gruppo';
+      h.textContent = gruppo.titolo;
+      const n = document.createElement('span');
+      n.textContent = gruppo.app.length;
+      h.appendChild(n);
+      el.griglia.appendChild(h);
+    }
+    gruppo.app.forEach(tessera);
   });
 
   el.vuoto.hidden = viste.length > 0;
@@ -94,8 +135,23 @@ function disegnaSala() {
     : viste.length + ' su ' + APP.length + parte;
 }
 
+function tessera(app) {
+  const b = document.createElement('button');
+  b.className = 'tessera';
+  b.type = 'button';
+  b.title = app.nome;
+  b.setAttribute('aria-label', app.nome);
+  const img = document.createElement('img');
+  img.src = 'icone/' + app.id + '.png';
+  img.alt = '';
+  img.loading = 'lazy';
+  b.appendChild(img);
+  b.addEventListener('click', () => apriScheda(app.id, true));
+  el.griglia.appendChild(b);
+}
+
 /******************************************************************
- * SEZIONE 3: LA SCHEDA
+ * SEZIONE 4: LA SCHEDA
  ******************************************************************/
 function apriScheda(id, spingi) {
   const app = APP.find(a => a.id === id);
@@ -113,6 +169,7 @@ function apriScheda(id, spingi) {
   el.s_etichette.innerHTML = '';
   const tipo = TIPI.find(t => t.id === app.tipo);
   el.s_etichette.appendChild(etichetta(tipo ? tipo.nome : app.tipo));
+  el.s_etichette.appendChild(etichetta(meseAnno(app.nato), 'data'));
 
   el.s_tag.innerHTML = '';
   app.tag.forEach(t => {
@@ -138,11 +195,19 @@ function apriScheda(id, spingi) {
   if (spingi) history.pushState({ app: id }, '', '#app=' + id);
 }
 
-function etichetta(testo) {
+function etichetta(testo, tipo) {
   const s = document.createElement('span');
-  s.className = 'etichetta';
+  s.className = 'etichetta' + (tipo ? ' ' + tipo : '');
   s.textContent = testo;
   return s;
+}
+
+const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio',
+              'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+/** '2026-09-12' -> 'settembre 2026' */
+function meseAnno(data) {
+  const [anno, mese] = data.split('-');
+  return MESI[Number(mese) - 1] + ' ' + anno;
 }
 
 function chiudiScheda() {
@@ -150,7 +215,7 @@ function chiudiScheda() {
 }
 
 /******************************************************************
- * SEZIONE 4: COPIARE IL LINK
+ * SEZIONE 5: COPIARE IL LINK
  ******************************************************************/
 let timerAvviso = null;
 function avvisa(messaggio) {
@@ -184,7 +249,7 @@ async function copia(testo) {
 }
 
 /******************************************************************
- * SEZIONE 5: EVENTI
+ * SEZIONE 6: EVENTI
  ******************************************************************/
 el.cerca.addEventListener('input', () => {
   stato.testo = el.cerca.value.trim().toLowerCase();
@@ -200,6 +265,13 @@ el.pulisci.addEventListener('click', () => {
   el.pulisci.hidden = true;
   disegnaSala();
   el.cerca.focus();
+});
+
+el.ordina.addEventListener('change', () => {
+  stato.ordine = el.ordina.value;
+  try { localStorage.setItem(CHIAVE_ORDINE, stato.ordine); } catch (err) { /* niente memoria: pazienza */ }
+  disegnaSala();
+  el.sala.scrollTop = 0;
 });
 
 el.indietro.addEventListener('click', () => history.back());
@@ -228,7 +300,7 @@ document.addEventListener('keydown', event => {
 });
 
 /******************************************************************
- * SEZIONE 6: AVVIO
+ * SEZIONE 7: AVVIO
  ******************************************************************/
 function dentroApp() {
   return !!(window.Capacitor && window.Capacitor.isNativePlatform &&
@@ -268,6 +340,7 @@ if (dentroApp()) {
 })();
 
 costruisciFiltri();
+el.ordina.value = stato.ordine;
 disegnaSala();
 
 /* Aperti con un link diretto a una scheda (#app=<id>): sotto ci si mette
