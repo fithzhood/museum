@@ -16,6 +16,13 @@
  ******************************************************************/
 const APP = [
   {
+    id: 'al-passo', nome: 'Al passo', sotto: 'Un cane riporta a casa il suo umano, una notte alla volta',
+    testo: 'Un gioco con una storia. Sei Bullone, il cane di Duilio, ex tranviere che sta perdendo la memoria: di notte esce, e tu lo riporti indietro col guinzaglio, uno strattone a tempo dopo l’altro. Le parole che un cane non conosce restano scarabocchi, e ogni notte se ne impara qualcuna. Sette capitoli, una mezz’ora, su telefono e PC. Musica e suoni spenti di serie.',
+    url: 'https://fithzhood.github.io/al-passo/al-passo.html',
+    repo: 'https://github.com/fithzhood/al-passo',
+    tipo: 'gioco', tag: ['storia', 'narrativo', 'cane', 'tram', 'notte', 'linoleografia'], nato: '2026-12-21'
+  },
+  {
     id: 'alea', nome: 'Alea', sotto: 'Un dado con otto facce di carattere',
     testo: 'Si sceglie il valore massimo (d4, d20, d100 o quello che vuoi) e si lancia. Lo storico tiene tutti i tiri; con «senza ripetizioni» un numero non ricompare finché non sono usciti tutti, e a giro completo l’app avvisa. Otto temi ben distinti: heavy metal, high fantasy, sci-fi, arcade, casinò, pirati, horror e candy. Suono dei dadi, spento di serie.',
     url: 'https://fithzhood.github.io/alea/alea.html',
