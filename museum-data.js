@@ -170,6 +170,13 @@ const APP = [
     tipo: 'scuola', tag: ['matematica', 'goniometria', 'esercizi', 'quiz'], nato: '2026-08-04'
   },
   {
+    id: 'haymaker', nome: 'Haymaker', sotto: 'Un picchiaduro con sei lottatori e i comandi di una volta',
+    testo: 'Un fabbro, una capitana di rimorchiatore, una nonna col mattarello, una corriere in bici, un sarto e un mimo. Mezzelune, montanti, prese a 360 gradi, mosse EX e una super a testa. Arcade con un finale per ogni lottatore, sfide in due, allenamento con le hitbox. Tastiera, joystick o dita. Testi in inglese, suoni spenti di serie.',
+    url: 'https://fithzhood.github.io/haymaker/haymaker.html',
+    repo: 'https://github.com/fithzhood/haymaker',
+    tipo: 'gioco', tag: ['picchiaduro', 'combattimento', 'due giocatori', 'joystick', 'arcade'], nato: '2026-12-23'
+  },
+  {
     id: 'holdemz', nome: 'Holdemz', sotto: 'Texas hold\'em a un tavolo ellittico',
     testo: 'Quattro avversari, ognuno con un carattere suo, attorno a un tavolo dove il giro dei posti e\' l\'ordine di gioco. Si gioca fino a che ne resta uno.',
     url: 'https://fithzhood.github.io/holdemz-clear/holdemz-clear.html',
@@ -343,13 +350,6 @@ const APP = [
     url: 'https://fithzhood.github.io/spola/spola.html',
     repo: 'https://github.com/fithzhood/spola',
     tipo: 'strumento', tag: ['appunti', 'condivisione', 'telefono', 'cifrato', 'link', 'immagini'], nato: '2026-09-03'
-  },
-  {
-    id: 'sganassone', nome: 'Sganassone', sotto: 'Un picchiaduro con sei lottatori e i comandi di una volta',
-    testo: 'Un fabbro, una capitana di rimorchiatore, una nonna col mattarello, una corriere in bici, un sarto e un mimo. Mezzelune, montanti, prese a 360 gradi, mosse EX e una super a testa. Arcade con un finale per ogni lottatore, sfide in due, allenamento con le hitbox. Tastiera, joystick o dita. Testi in inglese, suoni spenti di serie.',
-    url: 'https://fithzhood.github.io/sganassone/sganassone.html',
-    repo: 'https://github.com/fithzhood/sganassone',
-    tipo: 'gioco', tag: ['picchiaduro', 'combattimento', 'due giocatori', 'joystick', 'arcade'], nato: '2026-12-23'
   },
   {
     id: 'slot', nome: 'Slot Regno', sotto: 'Una slot machine diventata roguelite',
