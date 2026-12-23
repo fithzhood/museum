@@ -345,6 +345,13 @@ const APP = [
     tipo: 'strumento', tag: ['appunti', 'condivisione', 'telefono', 'cifrato', 'link', 'immagini'], nato: '2026-09-03'
   },
   {
+    id: 'sganassone', nome: 'Sganassone', sotto: 'Un picchiaduro con sei lottatori e i comandi di una volta',
+    testo: 'Un fabbro, una capitana di rimorchiatore, una nonna col mattarello, una corriere in bici, un sarto e un mimo. Mezzelune, montanti, prese a 360 gradi, mosse EX e una super a testa. Arcade con un finale per ogni lottatore, sfide in due, allenamento con le hitbox. Tastiera, joystick o dita. Testi in inglese, suoni spenti di serie.',
+    url: 'https://fithzhood.github.io/sganassone/sganassone.html',
+    repo: 'https://github.com/fithzhood/sganassone',
+    tipo: 'gioco', tag: ['picchiaduro', 'combattimento', 'due giocatori', 'joystick', 'arcade'], nato: '2026-12-23'
+  },
+  {
     id: 'slot', nome: 'Slot Regno', sotto: 'Una slot machine diventata roguelite',
     testo: 'Ventiquattro round, otto boss: ogni round chiede una cassa minima, e fra un round e l\'altro si comprano cimeli che cambiano le regole dei rulli.',
     url: 'https://fithzhood.github.io/slot-clear/slot-clear.html',
