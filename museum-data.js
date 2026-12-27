@@ -518,5 +518,12 @@ const APP = [
     url: 'https://fithzhood.github.io/studio-di-funzione/studio-di-funzione.html',
     repo: 'https://github.com/fithzhood/studio-di-funzione',
     tipo: 'scuola', tag: ['matematica', 'funzioni', 'teoria', 'dsa', 'ripasso'], nato: '2026-11-13'
+  },
+  {
+    id: 'trigon', nome: 'Trigon', sotto: 'Un triangolo da tre dati, con i radicali al posto dei decimali',
+    testo: 'Si scrivono tre dati fra lati e angoli e la figura prende la forma vera. I risultati escono come sul libro, 5√3 e non 8,66, con il decimale accanto. Mostra i passaggi con il teorema dei seni e del coseno, e disegna altezze, mediane, bisettrici e cerchi. Se i triangoli possibili sono due, li fa vedere entrambi.',
+    url: 'https://fithzhood.github.io/trigon/trigon.html',
+    repo: 'https://github.com/fithzhood/trigon',
+    tipo: 'scuola', tag: ['matematica', 'trigonometria', 'triangoli', 'radicali', 'geometria'], nato: '2026-12-27'
   }
 ];
