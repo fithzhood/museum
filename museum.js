@@ -103,7 +103,7 @@ function ordina(viste) {
     case 'tipo': {
       lista.sort(perNome);
       const gruppi = TIPI.filter(t => t.id !== 'tutte')
-        .map(t => ({ titolo: t.nome, app: lista.filter(a => a.tipo === t.id) }))
+        .map(t => ({ titolo: t.nome, tipo: t.id, app: lista.filter(a => a.tipo === t.id) }))
         .filter(g => g.app.length);
       // con un gruppo solo il titolo ripeterebbe il filtro appena scelto
       if (gruppi.length === 1) gruppi[0].titolo = '';
@@ -118,7 +118,16 @@ function ordina(viste) {
 /******************************************************************
  * SEZIONE 3: LA SALA
  ******************************************************************/
+/** Ogni tipo ha la sua parete: il colore sta nel CSS, qui si dice solo la sala.
+ *  Va detto anche al browser, che ci tinge la barra dell'indirizzo. */
+function tingi(sala) {
+  document.body.dataset.sala = sala;
+  document.getElementById('themeColor').content =
+    getComputedStyle(document.body).getPropertyValue('--parete').trim();
+}
+
 function disegnaSala() {
+  tingi(stato.tipo);
   const viste = APP.filter(combacia);
   el.griglia.innerHTML = '';
 
@@ -126,6 +135,7 @@ function disegnaSala() {
     if (gruppo.titolo) {
       const h = document.createElement('h2');
       h.className = 'gruppo';
+      h.dataset.sala = gruppo.tipo;
       h.textContent = gruppo.titolo;
       const n = document.createElement('span');
       n.textContent = gruppo.app.length;
@@ -171,6 +181,7 @@ function apriScheda(id, spingi) {
   const app = APP.find(a => a.id === id);
   if (!app) return;
 
+  el.scheda.dataset.sala = app.tipo;
   el.s_icona.src = 'icone/' + app.id + '.png';
   el.s_icona.alt = app.nome;
   el.s_nome.textContent = app.nome;

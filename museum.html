@@ -5,14 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta id="themeColor" name="theme-color" content="#0c0d11">
+<meta id="themeColor" name="theme-color" content="#23262d">
 <title>Museum</title>
 <link rel="icon" href="icone/museum.png">
-<link rel="stylesheet" href="museum.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="museum.css?v=7">
 </head>
-<body>
+<body data-sala="tutte">
 
 <!-- ===================== SALA: la griglia delle icone ===================== -->
+<div class="banco">
 <header class="testata">
   <h1 class="titolo">Museum</h1>
   <p class="conta" id="conta"></p>
@@ -37,7 +41,8 @@
   <label class="nomi"><input id="nomi" type="checkbox"> Nomi</label>
 </div>
 
-<nav class="filtri" id="filtri" aria-label="Filtri"></nav>
+<nav class="filtri" id="filtri" aria-label="Sale"></nav>
+</div>
 
 <main class="sala" id="sala">
   <div class="griglia" id="griglia"></div>
@@ -54,13 +59,12 @@
   </div>
 
   <div class="scheda-corpo">
-    <img id="s-icona" class="s-icona" alt="">
+    <div class="s-parete"><img id="s-icona" class="s-icona" alt=""></div>
+    <div class="cartellino">
     <h2 id="s-nome" class="s-nome"></h2>
     <p id="s-sotto" class="s-sotto"></p>
 
     <div class="s-etichette" id="s-etichette"></div>
-
-    <p id="s-testo" class="s-testo"></p>
 
     <div class="s-link">
       <span id="s-url" class="s-url"></span>
@@ -70,15 +74,18 @@
       </div>
     </div>
 
+    <p id="s-testo" class="s-testo"></p>
+
     <div class="s-tag" id="s-tag"></div>
 
     <a id="s-repo" class="s-repo" target="_blank" rel="noopener">Vedi il codice su GitHub</a>
+    </div>
   </div>
 </section>
 
 <div id="avviso" class="avviso" role="status" aria-live="polite" hidden></div>
 
 <script src="museum-data.js?v=19"></script>
-<script src="museum.js?v=8"></script>
+<script src="museum.js?v=9"></script>
 </body>
 </html>
