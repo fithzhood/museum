@@ -525,5 +525,12 @@ const APP = [
     url: 'https://fithzhood.github.io/trigon/trigon.html',
     repo: 'https://github.com/fithzhood/trigon',
     tipo: 'scuola', tag: ['matematica', 'trigonometria', 'triangoli', 'radicali', 'geometria'], nato: '2026-12-27'
+  },
+  {
+    id: 'hirakata', nome: 'HiraKata', sotto: 'Hiragana e katakana, un segno alla volta',
+    testo: 'Un disco rosso con un segno dentro e quattro risposte. Si ripassa dal segno alla lettura o al contrario, con hiragana e katakana insieme o separati. I segni sbagliati tornano più spesso, quelli che si sanno più di rado. Funziona in verticale e in orizzontale.',
+    url: 'https://fithzhood.github.io/hirakata-clear/hirakata-clear.html',
+    repo: 'https://github.com/fithzhood/hirakata-clear',
+    tipo: 'scuola', tag: ['giapponese', 'hiragana', 'katakana', 'ripasso', 'lingue'], nato: '2024-07-26'
   }
 ];
