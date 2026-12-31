@@ -532,5 +532,12 @@ const APP = [
     url: 'https://fithzhood.github.io/hirakata-clear/hirakata-clear.html',
     repo: 'https://github.com/fithzhood/hirakata-clear',
     tipo: 'scuola', tag: ['giapponese', 'hiragana', 'katakana', 'ripasso', 'lingue'], nato: '2024-07-26'
+  },
+  {
+    id: 'wheel', nome: 'Wheel of Fortune', sotto: 'Gira la ruota, poi scegli: incassare o rilanciare',
+    testo: 'Una ruota della pesca da luna park. Ogni fetta dice quante monete paga e quanti secondi bisogna aspettare per averle, e quando esce torna più grande. Le monete restano nel piatto: chi rilancia le paga di più a ogni giro, chi incassa le mette al sicuro e apre i premi, che cambiano la ruota. La Bancarotta svuota il piatto. Venti giri, cinque minuti, in verticale o in orizzontale.',
+    url: 'https://fithzhood.github.io/wheel-clear/wheel-clear.html',
+    repo: 'https://github.com/fithzhood/wheel-clear',
+    tipo: 'gioco', tag: ['ruota', 'rischio', 'fortuna', 'luna park', 'roguelite'], nato: '2025-12-18'
   }
 ];
