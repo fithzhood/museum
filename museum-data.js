@@ -539,5 +539,12 @@ const APP = [
     url: 'https://fithzhood.github.io/wheel-clear/wheel-clear.html',
     repo: 'https://github.com/fithzhood/wheel-clear',
     tipo: 'gioco', tag: ['ruota', 'rischio', 'fortuna', 'luna park', 'roguelite'], nato: '2025-12-18'
+  },
+  {
+    id: 'identita-di-colore', nome: 'Identità di colore', sotto: 'Un test di personalità con i colori di Magic',
+    testo: 'Venticinque situazioni quotidiane, e per ognuna due reazioni possibili. Ogni colore di Magic si guadagna il posto per conto suo, e dalla combinazione esce una fra 52 fazioni: le gilde di Ravnica, i collegi di Strixhaven e Hexhaven, i clan di Tarkir, le famiglie di New Capenna e altre. Il risultato spiega perché quella e non un’altra, e quali erano le più vicine. Le situazioni sono pescate fra cento, quindi rifacendo il test cambiano. Dura circa quattro minuti.',
+    url: 'https://fithzhood.github.io/identita-di-colore/identita-di-colore.html',
+    repo: 'https://github.com/fithzhood/identita-di-colore',
+    tipo: 'svago', tag: ['magic', 'mtg', 'test', 'personalità', 'colori', 'gilde'], nato: '2026-12-27'
   }
 ];
